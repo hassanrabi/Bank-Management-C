@@ -31,6 +31,26 @@ void readLine(char *buffer, int size){
     }
 }
 
+// Function for email validation, Returning 0 for invalid email and 1 for valid email
+int isValidEmail(const char *email){
+    const char *at = strchr(email, '@');
+
+    if(at == NULL || at == email){
+        return 0;
+    } else{
+        return 1;
+    }
+    const *dot = strchr(email, '.');
+    if(dot == NULL || dot == at + 1){
+        return 0;
+    } else{
+        return 1;
+    }
+}
+
+
+
+
 int main(void){
 
     int choice;
