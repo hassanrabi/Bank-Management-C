@@ -99,11 +99,40 @@ int isValidPassword(const char *password){
 
 
     if(!hasDigit || !hasSpecialChar){
-        printf("Passowrd must have 1 digit and 1 special character!\n");
+        printf("Password must have 1 digit and 1 special character!\n");
         return 0;
     }
 
   return (hasDigit && hasSpecialChar);
+}
+
+
+// Function for searching email from users.txt (returns 1 if found and 0 if not)
+int searchEmail(const char *email){
+
+    if(email == NULL){
+        return 0;
+    }
+
+    FILE *fptr = fopen("users.txt", "r");
+    if(fptr == NULL){
+        return 0;
+    }
+
+    char line[200];
+    User temp;
+
+    while(fgets(line, sizeof(line), fptr) != NULL){
+        // Parsing name|email|password
+        if(sscanf(line, "%49[^|]|%49[^|]|%49[^\n]", temp.name, temp.email, temp.password) == 3){
+            if(strcmp(temp.email, email) == 0){
+                fclose(fptr);
+                return 1;
+            }
+        }
+    }
+    fclose(fptr); 
+    return 0;
 }
 
 
