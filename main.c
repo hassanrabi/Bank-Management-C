@@ -1,0 +1,60 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+
+typedef struct User{
+    char name[50];
+    char email[50];
+    char password[50];
+} User;
+
+typedef struct Acc{
+    int acc_no;
+    char owner_name[50];
+    char owner_email[50];
+    double balance;
+} Account;
+
+void clearBuffer(){
+    int c;
+    while((c = getchar()) != '\n' && c != EOF){
+        continue;
+    }
+}
+
+int main(void){
+
+    int choice;
+    while(1){
+        printf("\n ===== Bank Management Application ===== \n");
+        printf("\n1. Login\n");
+        printf("2. Signup\n");
+        printf("3. Exit\n");
+        printf("\nSelect an option: ");
+
+
+        if(scanf("%d", &choice) != 1){
+            clearBuffer();
+            printf("Invalid Input!\n");
+            continue;
+        }
+
+        clearBuffer();
+        if(choice == 1){
+            printf("Login screen coming soon...\n");
+            break;
+        } else if(choice == 2){
+            printf("Signup screen coming soon... \n");
+            break;
+        } else if(choice == 3){
+            printf("Good Bye! Have a nice day :)\n");
+            break;
+        } else{
+            printf("Something Went Wrong\n");
+            break;
+        }
+        
+    }
+    return 0;
+}

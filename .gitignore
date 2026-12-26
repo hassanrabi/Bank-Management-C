@@ -1,0 +1,13 @@
+# Compiled C executables and object files
+*.exe
+*.out
+*.o
+bank
+
+# Local plain-text database files (generated at runtime)
+users.txt
+accounts.txt
+*.dat
+
+# VS Code editor settings
+.vscode/
