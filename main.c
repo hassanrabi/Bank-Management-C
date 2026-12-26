@@ -16,10 +16,18 @@ typedef struct Acc{
     double balance;
 } Account;
 
-void clearBuffer(){
+// Function for cleaning buffer/memory
+void clearBuffer(void){
     int c;
     while((c = getchar()) != '\n' && c != EOF){
         continue;
+    }
+}
+
+// Function for ignoring newlines '\n' from user's given data
+void readLine(char *buffer, int size){
+    if(fgets(buffer, size, stdin) != NULL){
+        buffer[strcspn(buffer, '\n')] = '\0';
     }
 }
 
