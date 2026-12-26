@@ -72,6 +72,38 @@ int isValidPassword(const char *password){
         printf("Invalid Password!\n");
         return 0;
     }
+
+// Checking password length
+    if(strlen(password) < 8){
+        printf("Password must contains atleast 8 characters!\n");
+        return 0;
+    }
+// Reject spaces and '|' delimiter used in user.txt
+      if(strchr(password, ' ') != NULL || strchr(password, '|') != NULL){
+          printf("Password must not contain spaces or '|' in it!\n");
+          return 0;
+        }
+
+  int hasDigit = 0;
+  int hasSpecialChar = 0;
+  for(int i = 0; password[i] != '\0'; i++){
+    unsigned char ch = (unsigned char)password[i];
+
+// Checking for digits and special characters
+    if(isdigit(ch)){
+        hasDigit = 1;
+    } else if(!isalnum(ch)){
+        hasSpecialChar = 1;
+    } 
+}
+
+
+    if(!hasDigit || !hasSpecialChar){
+        printf("Passowrd must have 1 digit and 1 special character!\n");
+        return 0;
+    }
+
+  return (hasDigit && hasSpecialChar);
 }
 
 
