@@ -140,7 +140,7 @@ int searchEmail(const char *email){
 void signupUser(void){
     User newUser;
 
-    printf("\n ===== SIGN UP ===== \n");
+    printf("\n\n ===== SIGN UP ===== \n\n");
     // 1. Read and Validate Username, cannot be empty or contain '|'
     while(1){
     printf("Enter Full Name: ");
@@ -194,9 +194,57 @@ fptr = fopen("users.txt", "a");
     printf("\n[SUCCESS] Account Registered! You can now log in.\n");
 }
 
+// Authenticate user against users.txt file (1 if found, and 0 if not)
+int loginUser(User *loggedInUser){
+
+    if(loggedInUser == NULL){
+        return 0;
+    }
+    char email[50];
+    char password[50];
+
+    printf("\n\n ===== LOG IN ===== \n\n");
+    printf("Enter Email: ");
+    readLine(email, sizeof(email));
+
+    printf("Enter Password: ");
+    readLine(password, sizeof(password));
+
+FILE *fptr;
+fptr = fopen("users.txt", "r");
+    if(fptr == NULL){
+        printf("No registered user found, please Signup first!\n");
+        return 0;
+    }
+
+char line[200];
+User temp;
+
+while(fgets(line, sizeof(line), fptr) != NULL){
+    if(sscanf(line, "%49[^|]|%49[^|]|%49[^\n]", temp.name, temp.email, temp.password) == 3){
+        if(strcmp(temp.email, email) == 0){
+            if(strcmp(temp.password, password) == 0){
+                *loggedInUser = temp;
+                fclose(fptr);
+                return 1;
+            }
+            else{
+                printf("Invalid Password. Try Again!\n");
+                fclose(fptr);
+                return 0;
+            }
+        }
+    }
+}
+    fclose(fptr);
+    printf("Account not found. Please Sing Up first!\n");
+    return 0;
+}
+
 int main(void){
 
     int choice;
+    User currentUser;
     while(1){
         printf("\n ===== Bank Management Application ===== \n");
         printf("\n1. Login\n");
@@ -214,6 +262,11 @@ int main(void){
         clearBuffer();
         if(choice == 1){
             printf("Login screen coming soon...\n");
+        fflush(stdout);
+        Sleep(1500);
+            if(loginUser(&currentUser)){
+                printf("Welcome Back %s!\n", currentUser.name);
+            }
             break;
         } 
         
