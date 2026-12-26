@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+#include <windows.h>
 
 typedef struct User{
     char name[50];
@@ -27,7 +28,7 @@ void clearBuffer(void){
 // Function for ignoring newlines '\n' from user's given data
 void readLine(char *buffer, int size){
     if(fgets(buffer, size, stdin) != NULL){
-        buffer[strcspn(buffer, '\n')] = '\0';
+        buffer[strcspn(buffer, "\n")] = '\0';
     }
 }
 
@@ -135,6 +136,63 @@ int searchEmail(const char *email){
     return 0;
 }
 
+// Function for User Signup
+void signupUser(void){
+    User newUser;
+
+    printf("\n ===== SIGN UP ===== \n");
+    // 1. Read and Validate Username, cannot be empty or contain '|'
+    while(1){
+    printf("Enter Full Name: ");
+
+    readLine(newUser.name, sizeof(newUser.name));
+
+    if(strlen(newUser.name) == 0 || strchr(newUser.name, '|') != NULL){
+        printf("Name cannot be empty or contains '|'. Try Again!\n");
+        continue;
+    }
+    break;
+
+}
+    //2. Read and Validate Email + check if it already in users.txt
+while(1){
+    printf("Enter Email: ");
+    readLine(newUser.email, sizeof(newUser.email));
+
+    if(!isValidEmail(newUser.email)){
+        printf("Invalid email format. Try Again!\n");
+        continue;
+    }
+
+    if(searchEmail(newUser.email)){
+        printf("User already exists. Log in instead!\n");
+        return;
+    }
+    break;
+}
+
+    //3. Read and Validate Password
+while(1){
+    printf("Enter Password: ");
+    readLine(newUser.password, sizeof(newUser.password));
+
+    if(isValidPassword(newUser.password)){
+        break;
+    }
+}
+
+// Append User to file
+FILE *fptr;
+fptr = fopen("users.txt", "a");
+    if(fptr == NULL){
+        printf("Error could not open data file for saving.\n");
+        return;
+    }
+    fprintf(fptr, "%s|%s|%s\n", newUser.name, newUser.email, newUser.password);
+    fclose(fptr);
+
+    printf("\n[SUCCESS] Account Registered! You can now log in.\n");
+}
 
 int main(void){
 
@@ -157,13 +215,22 @@ int main(void){
         if(choice == 1){
             printf("Login screen coming soon...\n");
             break;
-        } else if(choice == 2){
+        } 
+        
+        else if(choice == 2){
             printf("Signup screen coming soon... \n");
+            fflush(stdout);
+            Sleep(1500);
+            signupUser();
             break;
-        } else if(choice == 3){
+        } 
+
+        else if(choice == 3){
             printf("Good Bye! Have a nice day :)\n");
             break;
-        } else{
+        } 
+        
+        else{
             printf("Something Went Wrong\n");
             break;
         }
