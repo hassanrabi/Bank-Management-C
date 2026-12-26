@@ -34,6 +34,7 @@ void readLine(char *buffer, int size){
 // Function for email validation, Returning 0 for invalid email and 1 for valid email
 int isValidEmail(const char *email){
     if(email == NULL){
+        printf("Invalid Email\n");
         return 0;
     }
 
@@ -42,21 +43,35 @@ int isValidEmail(const char *email){
 
 // Must have '@', cannot be a fist character, cannot be twice in the email
     if(at == NULL || at == email || strchr(at + 1, '@') != NULL){
+        printf("Email must have @ before domain!\n");
         return 0;
     }
 // Searching for '.', after '@' character
     const char *dot = strchr(at + 1, '.');
     // Must have '.', cannot be right after '@', and cannot be the very last character
     if(dot == NULL || dot == at + 1 || *(dot + 1) == '\0'){
+        printf("Email must have '.' right after '@'\n");
         return 0;
     }
 
 // Searching for spaces anywhere in email and preventing '|'
     if(strchr(email, ' ') != NULL || strchr(email, '|') != NULL){
+        printf("Email must not have any spaces in it!");
         return 0;
     }
 
     return 1;
+}
+
+
+
+// Function for Password Validation, returning 0 for invalid and 1 for valid passwords
+int isValidPassword(const char *password){
+    
+    if(password == NULL){
+        printf("Invalid Password!\n");
+        return 0;
+    }
 }
 
 
