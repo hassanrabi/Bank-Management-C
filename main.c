@@ -317,6 +317,20 @@ void saveAccounts(Account *list, int count){
     fclose(fptr);
 }
 
+// Function for finding user account from the accounts.txt file
+Account* findUserAccount(Account *list, int count, const char *email){
+    
+    if(list == NULL || email == NULL){
+        return NULL;
+    }
+    for(int i = 0; i < count; i++){
+        if(strcmp(list[i].owner_email, email) == 0){
+            return &list[i];
+        }
+    }
+    return NULL;
+}
+
 int main(void){
 
     int choice;
