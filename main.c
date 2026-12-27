@@ -331,6 +331,72 @@ Account* findUserAccount(Account *list, int count, const char *email){
     return NULL;
 }
 
+// Post-login dashboard: auto-creates 1 account per user and handles View, Deposit, Withdraw, Logout
+void bankDashboard(User *currentUser){
+    
+    if(currentUser == NULL){
+        return;
+    }
+
+    int count = 0;
+    int capacity = 0;
+
+    Account *accounts = loadAccounts(&count, &capacity);
+
+     // Check if this user already has their single account; if not, create it automatically
+     Account *userAcc = findUserAccount(accounts, count, currentUser->email);
+    if(userAcc == NULL){
+        if(count == capacity){
+            capacity *= 2;
+            Account *resized = (Account*)realloc(accounts, capacity * sizeof(Account));
+            if(resized == NULL){
+                printf("Memory Reallocation Failed!\n");
+                free(accounts);
+                return;
+            }
+            accounts = resized;
+        }
+
+        Account newAcc;
+        newAcc.acc_no = (count == 0) ? 1001 : accounts[count - 1].acc_no + 1;
+        strcpy(newAcc.owner_name, currentUser->name);
+        strcpy(newAcc.owner_email, currentUser->email);
+        newAcc.balance = 0.0;
+        
+        accounts[count] = newAcc;
+        count++;
+        saveAccounts(accounts, count);
+
+         // Point userAcc to the newly added account in the heap array
+         userAcc = &accounts[count -1];
+         printf("\nNew bank account (#%d) created automatically for your profile!\n", userAcc->acc_no);
+
+         int choice;
+         // Bank Dashboard
+    while(1){
+        printf("\n\n ===== BANK DASHBOARD (%s) ===== \n\n", currentUser->name);
+        printf("1. View Account Details\n");
+        printf("2. Deposit Money\n");
+        printf("3. Withdraw Money\n");
+        printf("1. Logout\n");
+        printf("\n Select an option: ");
+
+        if(scanf(%d, &choice) != 1){
+            printf("Invalid input! Enter a number: ");
+            clearBuffer();
+            continue;
+        }
+        clearBuffer();
+
+        // Account details
+        if(choice == 1){
+            printf("")
+        }
+    }
+    }
+
+}
+
 int main(void){
 
     int choice;
