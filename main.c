@@ -300,6 +300,23 @@ Account* loadAccounts(int *count, int *capacity){
 
 }
 
+// Function for storing updated accounts from RAM to accounts.txt
+void saveAccounts(Account *list, int count){
+    
+    FILE *fptr;
+    fptr = fopen("accounts.txt", "w");
+    if(fptr == NULL){
+        printf("Something went wrong while opening accounts.txt\n");
+        return;
+    }
+
+    for(int i = 0; i < count - 1; i++){ // Printing accounts to file (acc_no|name|email|balance)
+        fprintf(fptr, "%d|%s|%s|%.2f\n", list[i].acc_no, list[i].owner_name, list[i].owner_email, list[i].balance);
+    }
+
+    fclose(fptr);
+}
+
 int main(void){
 
     int choice;
