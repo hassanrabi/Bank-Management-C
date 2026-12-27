@@ -229,9 +229,7 @@ while(fgets(line, sizeof(line), fptr) != NULL){
                 return 1;
             }
             else{
-                // printf("Invalid Password. Try Again!\n");
-                // fclose(fptr);
-                // return 0;
+               // Password retry logic
                 for(int attempts = 0; attempts < 3; attempts++){
                     if(strcmp(temp.password, password) == 0){
                         *loggedInUser = temp;
@@ -255,6 +253,51 @@ while(fgets(line, sizeof(line), fptr) != NULL){
     fclose(fptr);
     printf("Account not found. Please Sing Up first!\n");
     return 0;
+}
+
+// Funtion for loading accounts from accounts.txt into dynamic memory on heap
+Account* loadAccounts(int *count, int *capacity){
+    *count = 0;
+    *capacity = 2; // starting small so when more memory needed, reallocation triggers
+
+    Account *list = (Account*)malloc((*capacity) * sizeof(Account));
+    if(list == NULL){
+        printf("Memory Allocation Failed!\n");
+        exit(1);
+    }
+        
+        FILE *fptr;
+        fptr = fopen("accounts.txt", "r");
+        if(fptr == NULL){
+            return list;
+        }
+        char line[256];
+        Account temp;
+
+        while(fgets(line, sizeof(line), fptr) != NULL){
+            if(sscanf(line, "%d|%49[^|]|%49[^|]|%lf", &temp.acc_no, temp.owner_name, temp.owner_email, &temp.balance) == 4){
+                if(*count == *capacity){
+                    *capacity *= 2;
+
+                Account *resized = (Account*)realloc(list, (*capacity) * sizeof(Account));
+                if(resized == NULL){
+                    printf("Memory Reallocation Failed!\n");
+                    free(list);
+                    fclose(fptr);
+                    exit(1);
+                }
+
+                list = resized;
+
+                }
+                list[*count] = temp;
+                (*count)++;
+            }
+        }
+    
+    fclose(fptr);
+    return list;
+
 }
 
 int main(void){
