@@ -477,7 +477,12 @@ int main(void){
         fflush(stdout);
         Sleep(1500);
             if(loginUser(&currentUser)){
-                printf("Welcome Back %s!\n", currentUser.name);
+                printf("\nWelcome Back %s!\n\n", currentUser.name);
+                printf("dashboard screen coming soon...");
+                fflush(stdin);
+                Sleep(1500); // Timeout of 1.5s
+                // Dashboard Screen
+                bankDashboard(&currentUser);
             }
             break;
         } 
