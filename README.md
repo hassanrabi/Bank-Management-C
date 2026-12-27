@@ -1,43 +1,77 @@
-# CLI Bank Management System (C)
+# 🏦 Bank Management System (CLI)
 
-A terminal-based Bank Management System written in C featuring user authentication, dynamic memory allocation, and binary file persistence. Built to practice core C programming concepts without external libraries.
+A console-based banking application written in **C**, with user signup and login, one bank account per user, and file-based storage.
 
-## Features
-- **User Authentication:** Signup and Login system stored in `users.dat` with duplicate email checks.
-- **Password Validation:** Enforces strong passwords (minimum 8 characters, at least 1 digit, and 1 special character).
-- **Bank Account Management:** Create multiple bank accounts linked to a logged-in user's email in `accounts.dat`.
-- **Core Transactions:** Deposit funds, withdraw money with balance validation, and view real-time account balances.
-- **Dynamic Memory Allocation:** Loads and resizes account records at runtime using `malloc`, `realloc`, and `free`.
+I built it to practise core C: structs, pointers, dynamic memory and file handling.
 
-## Concepts Used
-- Structures (`struct`) & Pointers
-- Dynamic Memory Allocation (`malloc`, `realloc`, `free`)
-- Binary File I/O (`fopen`, `fread`, `fwrite`, `fclose`)
-- String Manipulation & Character Validation (`string.h`, `ctype.h`)
+![Language](https://img.shields.io/badge/language-C-blue)
+![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 
-## Project Structure
-```text
-cli-bank-management-c/
-├── main.c          # Complete source code
-├── .gitignore      # Excludes compiled binaries and local .dat files
-└── README.md       # Project documentation
-```
+## ✨ Features
 
-## How to Compile & Run
+- **Signup** with email and password validation and a duplicate email check
+- **Login** with a limit of 3 password attempts
+- **Automatic account creation** on first login
+- **Dashboard**: view details, deposit, withdraw and log out
+- **Persistent storage** in plain text files
+- **Dynamic memory**: the account list grows with `realloc`
 
-### Linux / macOS / Git Bash
+## 🚀 Getting Started
+
+### Requirements
+
+- Windows (the program uses `windows.h`)
+- GCC, for example through [MinGW-w64](https://www.mingw-w64.org/)
+
+### Build and run
+
 ```bash
-gcc -Wall -Wextra main.c -o bank
-./bank
-```
-
-### Windows (Command Prompt / PowerShell)
-```cmd
 gcc -Wall -Wextra main.c -o bank.exe
-bank.exe
+.\bank.exe
 ```
 
-## Usage Flow
-1. Launch the program and select **Signup** to create a profile (Name, Email, Strong Password).
-2. Select **Login** using your registered email and password.
-3. From the dashboard, open a bank account, deposit or withdraw funds, and check your balances.
+## 🖥️ Usage
+
+```text
+ ===== Bank Management Application =====
+
+1. Login
+2. Signup
+3. Exit
+
+Select an option:
+```
+
+**Password rules:** at least 8 characters, with 1 digit and 1 special character. Spaces and `|` are not allowed.
+
+## 🗂️ Data Format
+
+The program creates these files in the folder you run it from.
+
+| File | Format |
+|---|---|
+| `users.txt` | `name\|email\|password` |
+| `accounts.txt` | `acc_no\|name\|email\|balance` |
+
+## 🧠 What I Practised
+
+- Modelling data with `struct` and `typedef`
+- Allocating, resizing and freeing heap memory
+- Reading and writing files with `fgets`, `sscanf` and `fprintf`
+- Validating user input
+
+## ⚠️ Limitations
+
+This is a learning project, **not for real banking use**.
+
+- Passwords are stored in plain text, so never enter a real one
+- Money is stored as `double`, which can cause rounding errors
+- Windows only
+
+## 🛣️ Roadmap
+
+- [ ] Hash passwords
+- [ ] Transfer money between accounts
+- [ ] Transaction history
+- [ ] Store money as integer paisa
+- [ ] Cross-platform support
