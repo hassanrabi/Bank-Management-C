@@ -229,7 +229,23 @@ while(fgets(line, sizeof(line), fptr) != NULL){
                 return 1;
             }
             else{
-                printf("Invalid Password. Try Again!\n");
+                // printf("Invalid Password. Try Again!\n");
+                // fclose(fptr);
+                // return 0;
+                for(int attempts = 0; attempts < 3; attempts++){
+                    if(strcmp(temp.password, password) == 0){
+                        *loggedInUser = temp;
+                        fclose(fptr);
+                        return 1;
+                    } 
+                    int triesLeft = 2 - attempts;
+                    if(triesLeft > 0){
+                        printf("\n\nInvalid Password! (%d attempts left)\n\nEnter Password Again: ", triesLeft);
+                        readLine(password, sizeof(password));
+                    }
+                        
+                }
+                printf("Too Many Wrong Attemts!\n");
                 fclose(fptr);
                 return 0;
             }
