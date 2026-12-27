@@ -371,29 +371,85 @@ void bankDashboard(User *currentUser){
          userAcc = &accounts[count -1];
          printf("\nNew bank account (#%d) created automatically for your profile!\n", userAcc->acc_no);
 
-         int choice;
+         
+        }
+        
+        int choice;
          // Bank Dashboard
     while(1){
         printf("\n\n ===== BANK DASHBOARD (%s) ===== \n\n", currentUser->name);
         printf("1. View Account Details\n");
         printf("2. Deposit Money\n");
         printf("3. Withdraw Money\n");
-        printf("1. Logout\n");
+        printf("4. Logout\n");
         printf("\n Select an option: ");
 
-        if(scanf(%d, &choice) != 1){
+        if(scanf("%d", &choice) != 1){
             printf("Invalid input! Enter a number: ");
             clearBuffer();
             continue;
         }
         clearBuffer();
 
-        // Account details
+        // Account details if user choose 1
         if(choice == 1){
-            printf("")
+            printf("\n\n ===== MY ACCOUNT DETAILS ===== \n\n");
+            printf("Account No: %d\n", userAcc->acc_no);
+            printf("Holder Name: %s\n", userAcc->owner_name);
+            printf("Holder Email: %s\n", userAcc->owner_email);
+            printf("Balance: %.2f\n", userAcc->balance);
         }
+
+        // Account details if user choose 2
+        else if(choice == 2){
+            double amount;
+            printf("Enter amount to deposit: ");
+            if(scanf("%lf", &amount) != 1 || amount <= 0){
+                printf("Invalid Amount! Deposit must be greater than 0\n");
+                clearBuffer();
+                continue;
+            }
+            clearBuffer();
+            userAcc->balance += amount;
+            saveAccounts(accounts, count);
+            printf("[SUCCESS] Deposited %.2f | Updated Balance: %.2f", amount, userAcc->balance);
+        }
+
+        // Account details if user choose 3
+        else if(choice == 3){
+             double amount;
+            printf("Enter amount to withdraw: ");
+            if(scanf("%lf", &amount) != 1 || amount <= 0){
+                printf("Invalid Amount! Withdrawl must be greater than 0\n");
+                clearBuffer();
+                continue;
+            }
+            clearBuffer();
+            if(amount > userAcc->balance){
+                printf("[ERROR] Insuficient Balance! Available: %.2f", userAcc->balance);
+            }
+            else{
+                userAcc->balance -= amount;
+                saveAccounts(accounts, count);
+                printf("[SUCCESS] Withdrew %.2f | Updated Balance: %.2f", amount, userAcc->balance);
+            }
+        }
+
+        // Account details if user choose 4
+        else if(choice == 4){
+            saveAccounts(accounts, count);
+            free(accounts);  // Release heap memory before returning to login menu
+            printf("Logged Out Successfully!\n");
+            break;
+        }
+
+        // Account details if user choose wrong option
+        else{
+            printf("Invalid Option! Choose 1,2,3 or 4\n");
+        }
+
     }
-    }
+    
 
 }
 
