@@ -310,7 +310,7 @@ void saveAccounts(Account *list, int count){
         return;
     }
 
-    for(int i = 0; i < count - 1; i++){ // Printing accounts to file (acc_no|name|email|balance)
+    for(int i = 0; i < count; i++){ // Printing accounts to file (acc_no|name|email|balance)
         fprintf(fptr, "%d|%s|%s|%.2f\n", list[i].acc_no, list[i].owner_name, list[i].owner_email, list[i].balance);
     }
 
@@ -457,6 +457,7 @@ int main(void){
 
     int choice;
     User currentUser;
+
     while(1){
         printf("\n ===== Bank Management Application ===== \n");
         printf("\n1. Login\n");
@@ -464,47 +465,30 @@ int main(void){
         printf("3. Exit\n");
         printf("\nSelect an option: ");
 
-
         if(scanf("%d", &choice) != 1){
             clearBuffer();
             printf("Invalid Input!\n");
             continue;
         }
-
         clearBuffer();
+
         if(choice == 1){
-            printf("Login screen coming soon...\n");
-        fflush(stdout);
-        Sleep(1500);
             if(loginUser(&currentUser)){
-                printf("\nWelcome Back %s!\n\n", currentUser.name);
-                printf("dashboard screen coming soon...");
-                fflush(stdin);
-                Sleep(1500); // Timeout of 1.5s
-                // Dashboard Screen
+                printf("\nWelcome Back %s!\n", currentUser.name);
+                Sleep(1500);
                 bankDashboard(&currentUser);
             }
-            break;
-        } 
-        
+        }
         else if(choice == 2){
-            printf("Signup screen coming soon... \n");
-            fflush(stdout);
-            Sleep(1500);
             signupUser();
-            break;
-        } 
-
+        }
         else if(choice == 3){
             printf("Good Bye! Have a nice day :)\n");
             break;
-        } 
-        
-        else{
-            printf("Something Went Wrong\n");
-            break;
         }
-        
+        else{
+            printf("Invalid Option! Choose 1, 2 or 3\n");
+        }
     }
     return 0;
 }
