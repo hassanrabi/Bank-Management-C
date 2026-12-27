@@ -431,7 +431,7 @@ void bankDashboard(User *currentUser){
             else{
                 userAcc->balance -= amount;
                 saveAccounts(accounts, count);
-                printf("[SUCCESS] Withdrew %.2f | Updated Balance: %.2f", amount, userAcc->balance);
+                printf("[SUCCESS] Withdrew %.2f | Updated Balance: %.2f\n", amount, userAcc->balance);
             }
         }
 
